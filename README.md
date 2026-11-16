@@ -1,6 +1,6 @@
 ---
 title: Document Intake
-description: Configure and run a state-aware HIPP document intake pipeline with shared field extraction.
+description: A reusable reference architecture for document classification, field extraction, and Dataverse integration.
 ---
 
 ## Document Intake
@@ -8,6 +8,12 @@ description: Configure and run a state-aware HIPP document intake pipeline with 
 Email attachments arrive in an M365 mailbox, get classified and OCR'd by Azure AI Foundry
 Content Understanding, mapped onto a known form's columns, and pushed to Dataverse — with the
 file moving through blob containers that reflect its lifecycle state.
+
+The architecture is partner-neutral. The bundled classifier and analyzer demonstrate HIPP
+application processing; their categories, field mappings, and viewer labels are sample
+configuration, not a requirement of the intake workflow. To adapt it to another document
+domain, replace the definitions and field map, configure the accepted categories and
+Dataverse destination, and update the viewer labels to match.
 
 > [!IMPORTANT]
 > This project is provided for demonstration and educational purposes only. It is not intended
@@ -279,6 +285,11 @@ the extracted value, its confidence, and its source bounding box:
 
 The same naming convention applies to `cr417_field2` and `cr417_field3`. A field without a
 bounding box has a `null` source value.
+
+The record also stores the processed document's blob URL in `cr417_primarycolumn` and the
+extracted content in `cr417_extractedjson`. The existing `cr417_sharepointurl` column is left
+`null`; document names are not translated into links to an external sample repository.
+This does not change existing records.
 
 ## Develop
 

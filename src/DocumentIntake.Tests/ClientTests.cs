@@ -301,19 +301,16 @@ public sealed class DataverseClientTests
     }
 
     [Theory]
-    [InlineData(
-        "AAMkADFkZjc3YjhlLWRjOWEtNDk2Ny05M2FlLTM0NjY3MjdlMjg2YQBGAAAAAADoAhreGH-IRLLACKD-cIcVBwDphItCyIXzT4YFBFBvJX8JAAAAAAEMAADphItCyIXzT4YFBFBvJX8JAAGp1AGIAAA=_HIPP_Synthetic_Sample_01.pd",
-        "https://github.com/melody-N07/Conduent-HIPP/blob/main/artifacts/samples/HIPP_Synthetic_Sample_01.pdf")]
-    [InlineData("HIPP_Synthetic_Sample_07.pdf", "https://github.com/melody-N07/Conduent-HIPP/blob/main/artifacts/samples/HIPP_Synthetic_Sample_07.pdf")]
-    public void BuildSampleGitHubUrl_ExtractsSampleIdFromBlobName(string sourceBlobName, string expectedUrl)
+    [InlineData("HIPP_Synthetic_Sample_01.pdf")]
+    [InlineData("attachment_HIPP_Synthetic_Sample_07.pd")]
+    [InlineData("invoice.pdf")]
+    public void GivenAnyBlobName_WhenBuildingRecord_PreservesBlobUrlWithoutInventingSampleLinks(string sourceBlobName)
     {
-        Assert.Equal(expectedUrl, DataverseClient.BuildSampleGitHubUrl(sourceBlobName));
-    }
+        var form = CreateForm() with { SourceBlobName = sourceBlobName };
+        var record = DataverseClient.BuildRecord(form);
 
-    [Fact]
-    public void BuildSampleGitHubUrl_ReturnsNullWhenBlobNameDoesNotMatchSamplePattern()
-    {
-        Assert.Null(DataverseClient.BuildSampleGitHubUrl("sample-hipp-application.pdf"));
+        Assert.Equal(form.CompletedBlobUrl, record["cr417_primarycolumn"]);
+        Assert.Null(record["cr417_sharepointurl"]);
     }
 
     [Fact]

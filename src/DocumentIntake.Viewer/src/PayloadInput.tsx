@@ -62,7 +62,7 @@ export function PayloadInput({
         <input
           value={recordId}
           onChange={(event) => setRecordId(event.target.value)}
-          placeholder="297b01e2-739d-f111-b8db-70a8a5b028cc"
+          placeholder="Enter a Dataverse record GUID"
           spellCheck={false}
         />
       </label>
